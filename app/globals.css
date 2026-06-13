@@ -9,41 +9,41 @@
 /* ─── CSS Variables ─────────────────────────────────────────── */
 :root {
   /* Brand Colors */
-  --color-primary: #111111; /* Editorial Black */
-  --color-primary-hover: #2A2A2A;
-  --color-primary-muted: rgba(17, 17, 17, 0.05);
-  --color-accent: #C8A96B; /* Luxury Bronze/Gold */
-  --color-accent-muted: rgba(200, 169, 107, 0.1);
-  --color-gold-light: #D6C29C;
+  --color-primary: #E50914; /* Bollywood Crimson Red */
+  --color-primary-hover: #C30711;
+  --color-primary-muted: rgba(229, 9, 20, 0.1);
+  --color-accent: #E50914; /* Crimson Brand Accent */
+  --color-accent-muted: rgba(229, 9, 20, 0.1);
+  --color-gold-light: #FFD700; /* Dramatic Gold Accent */
 
   /* Backgrounds */
-  --color-bg: #F8F6F2; /* Pure Stone Cream */
-  --color-bg-secondary: #EFECE6; /* Secondary Taupe/Cream */
-  --color-surface: #FFFFFF; /* Silk White */
-  --color-surface-2: #F8F6F2;
-  --color-surface-3: #EFECE6;
+  --color-bg: #090707; /* Velvet Theatrical Black */
+  --color-bg-secondary: #120E0E; /* Deep Burgundy Charcoal */
+  --color-surface: #1B1515; /* Theatrical Onyx */
+  --color-surface-2: #090707;
+  --color-surface-3: #120E0E;
 
   /* Text */
-  --color-text: #111111; /* Deep Slate/Charcoal */
-  --color-text-secondary: #5A5854; /* Muted Charcoal */
-  --color-text-muted: #8E8A81;
-  --color-text-subtle: #AFAAA0;
+  --color-text: #F5F5F5; /* Silk White */
+  --color-text-secondary: #C9C4C0; /* Warm Silver */
+  --color-text-muted: #8F8783; /* Bronze Slate */
+  --color-text-subtle: #6B6360;
 
   /* Borders */
-  --color-border: #E5E2DC; /* Curated border tone */
-  --color-border-hover: #C8A96B;
+  --color-border: #2C1E1E; /* Theatrical Burgundy Border */
+  --color-border-hover: #E50914;
 
-  /* Glass - Soft White translucent */
-  --glass-bg: rgba(255, 255, 255, 0.7);
-  --glass-bg-hover: rgba(255, 255, 255, 0.85);
-  --glass-border: rgba(229, 226, 220, 0.8);
+  /* Glass - Translucent Dark */
+  --glass-bg: rgba(18, 14, 14, 0.75);
+  --glass-bg-hover: rgba(24, 19, 19, 0.85);
+  --glass-border: rgba(229, 9, 20, 0.15);
 
-  /* Shadows - Minimal and soft */
-  --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.03);
-  --shadow-md: 0 8px 30px rgba(17, 17, 17, 0.04);
-  --shadow-lg: 0 16px 48px rgba(17, 17, 17, 0.06);
-  --shadow-glow-red: 0 0 24px rgba(200, 169, 107, 0.15);
-  --shadow-glow-gold: 0 0 30px rgba(200, 169, 107, 0.2);
+  /* Shadows - Heavy Theatrical Shading */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.85);
+  --shadow-glow-red: 0 0 24px rgba(229, 9, 20, 0.35);
+  --shadow-glow-gold: 0 0 30px rgba(212, 175, 55, 0.25);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -154,6 +154,13 @@ h1, h2, h3, h4, h5, h6 {
 
 .gradient-text-red {
   background: linear-gradient(135deg, #FF4D4D 0%, var(--color-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-gold {
+  background: linear-gradient(135deg, #FFF6E0 0%, #D4AF37 50%, #B09252 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

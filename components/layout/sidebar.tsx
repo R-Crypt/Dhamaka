@@ -29,11 +29,11 @@ export default function Sidebar() {
 
   return (
     <aside
-      className="hidden md:flex flex-col w-[260px] border-r border-[var(--color-border)] h-screen sticky top-0 bg-[#F8F6F2] flex-shrink-0"
+      className="hidden md:flex flex-col w-[260px] border-r border-[var(--color-border)] h-screen sticky top-0 bg-[var(--color-bg-secondary)] flex-shrink-0"
       style={{
         padding: "32px 20px",
         justifyContent: "space-between",
-        boxShadow: "2px 0 12px rgba(17, 17, 17, 0.01)",
+        boxShadow: "4px 0 20px rgba(0, 0, 0, 0.4)",
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", gap: 36 }}>
@@ -44,7 +44,8 @@ export default function Sidebar() {
               width: 32,
               height: 32,
               borderRadius: "var(--radius-sm)",
-              background: "linear-gradient(135deg, #111111, #C8A96B)",
+              background: "linear-gradient(135deg, #120202, #E50914)",
+              boxShadow: "0 0 10px rgba(229, 9, 20, 0.45)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -73,7 +74,7 @@ export default function Sidebar() {
               style={{
                 fontSize: 8,
                 fontWeight: 700,
-                color: "var(--color-accent)",
+                color: "#D4AF37",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 marginTop: 2,

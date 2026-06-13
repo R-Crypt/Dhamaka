@@ -41,7 +41,7 @@ export default function HomePage() {
           position: "sticky",
           top: 0,
           zIndex: 40,
-          background: "rgba(248, 246, 242, 0.85)",
+          background: "rgba(9, 7, 7, 0.85)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
           borderBottom: "1px solid var(--color-border)",
@@ -254,15 +254,16 @@ export default function HomePage() {
 
               {/* Card 3: Editorial Pro Membership Widget */}
               <div style={{
-                background: "linear-gradient(135deg, #111111, #1e1b15)",
-                border: "1px solid var(--color-accent)",
+                background: "linear-gradient(135deg, #161212, #2D1A1A)",
+                border: "1px solid #D4AF37",
                 borderRadius: "var(--radius-sm)",
                 padding: 20,
                 color: "white",
                 position: "relative",
+                boxShadow: "0 4px 25px rgba(212, 175, 55, 0.15)",
                 overflow: "hidden"
               }}>
-                <span style={{ fontSize: 8, fontWeight: 800, color: "var(--color-accent)", letterSpacing: "0.1em", textTransform: "uppercase" }}>VIP ACCESS</span>
+                <span style={{ fontSize: 8, fontWeight: 800, color: "#D4AF37", letterSpacing: "0.1em", textTransform: "uppercase" }}>VIP ACCESS</span>
                 <h3 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, margin: "4px 0 8px", color: "white" }}>Dhamaka Pro Guild</h3>
                 <p style={{ fontSize: 11, color: "rgba(255,255,255,0.75)", lineHeight: 1.5, margin: "0 0 16px" }}>
                   Get featured at the top of casting queues, receive direct invitations from premium directors, and access unlimited premium calls.
@@ -273,7 +274,7 @@ export default function HomePage() {
                     display: "inline-flex",
                     alignItems: "center",
                     padding: "8px 16px",
-                    background: "var(--color-accent)",
+                    background: "#D4AF37",
                     color: "white",
                     borderRadius: "var(--radius-sm)",
                     fontSize: 11,

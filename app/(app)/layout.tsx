@@ -6,7 +6,7 @@ import Sidebar from "@/components/layout/sidebar";
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
     <Providers>
-      <div className="flex flex-col md:flex-row min-h-screen bg-[#F8F6F2]">
+      <div className="flex flex-col md:flex-row min-h-screen bg-[var(--color-bg)]">
         {/* Left Side: Sidebar for Desktop/Tablet */}
         <Sidebar />
 

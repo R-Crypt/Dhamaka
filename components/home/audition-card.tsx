@@ -24,8 +24,10 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
 
   return (
     <motion.div
-      whileTap={{ scale: 0.97 }}
-      className="scroll-snap-item"
+      whileHover={{ scale: 1.04, y: -6 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+      className="scroll-snap-item group"
       style={{ width: dimensions.width, flexShrink: 0, position: "relative" }}
     >
       <Link href={`/auditions/${audition.id}`} style={{ textDecoration: "none", display: "block" }}>
@@ -37,9 +39,12 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
             borderRadius: "var(--radius-lg)",
             overflow: "hidden",
             position: "relative",
-            background: "var(--color-surface-2)",
+            background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
+            boxShadow: "0 6px 20px rgba(0, 0, 0, 0.55)",
+            transition: "border-color 0.3s ease, box-shadow 0.3s ease",
           }}
+          className="group-hover:border-[var(--color-primary)] group-hover:shadow-[0_0_20px_rgba(229,9,20,0.3)]"
         >
           <Image
             src={audition.banner_image || `https://picsum.photos/seed/${audition.id}/400/600`}
@@ -93,15 +98,15 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
               style={{
                 padding: "3px 8px",
                 background: audition.submission_fee === 0
-                  ? "rgba(31, 81, 53, 0.2)" /* Deep Forest success */
-                  : "rgba(200, 169, 107, 0.2)",
+                  ? "rgba(31, 81, 53, 0.25)" /* Deep Forest success */
+                  : "rgba(212, 175, 55, 0.15)",
                 backdropFilter: "blur(8px)",
                 borderRadius: "var(--radius-sm)",
                 fontSize: 9,
                 fontWeight: 700,
-                color: audition.submission_fee === 0 ? "#82c3a6" : "var(--color-accent)",
+                color: audition.submission_fee === 0 ? "#82c3a6" : "#D4AF37",
                 letterSpacing: "0.02em",
-                border: `1px solid ${audition.submission_fee === 0 ? "rgba(31, 81, 53, 0.35)" : "rgba(200, 169, 107, 0.35)"}`,
+                border: `1px solid ${audition.submission_fee === 0 ? "rgba(31, 81, 53, 0.35)" : "rgba(212, 175, 55, 0.35)"}`,
               }}
             >
               {formatCurrency(audition.submission_fee)}
@@ -180,9 +185,9 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
           width: 32,
           height: 32,
           borderRadius: "var(--radius-sm)",
-          background: saved ? "rgba(200, 169, 107, 0.2)" : "rgba(17, 17, 17, 0.75)",
+          background: saved ? "rgba(229, 9, 20, 0.25)" : "rgba(17, 17, 17, 0.75)",
           backdropFilter: "blur(8px)",
-          border: `1px solid ${saved ? "rgba(200, 169, 107, 0.4)" : "rgba(255,255,255,0.15)"}`,
+          border: `1px solid ${saved ? "rgba(229, 9, 20, 0.45)" : "rgba(255,255,255,0.15)"}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -214,7 +219,7 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
             fontWeight: 700,
             color: "white",
             letterSpacing: "0.06em",
-            boxShadow: "var(--shadow-glow-gold)",
+            boxShadow: "var(--shadow-glow-red)",
           }}
         >
           <Zap size={8} />
