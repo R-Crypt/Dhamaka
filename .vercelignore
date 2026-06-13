@@ -1,0 +1,6 @@
+node_modules
+.next
+*.mp4
+IMG_1688.mp4
+.git
+.env*
