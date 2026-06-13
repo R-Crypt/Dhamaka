@@ -70,9 +70,9 @@ export default function SplashPage() {
         <motion.div
           animate={{
             boxShadow: [
-              "0 0 20px rgba(229, 9, 20, 0.3)",
-              "0 0 60px rgba(229, 9, 20, 0.6)",
-              "0 0 20px rgba(229, 9, 20, 0.3)",
+              "0 0 20px rgba(200, 169, 107, 0.3)",
+              "0 0 60px rgba(200, 169, 107, 0.6)",
+              "0 0 20px rgba(200, 169, 107, 0.3)",
             ],
           }}
           transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
@@ -80,7 +80,7 @@ export default function SplashPage() {
             width: 80,
             height: 80,
             borderRadius: 20,
-            background: "linear-gradient(135deg, #E50914, #FF4D4D)",
+            background: "linear-gradient(135deg, #111111, #C8A96B)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
