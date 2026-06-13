@@ -206,6 +206,32 @@ export default function WelcomePage() {
                   Register with Google
                 </Link>
 
+                <Link
+                  href="/home"
+                  onClick={() => {
+                    document.cookie = "dhamaka_demo_mode=true; path=/";
+                  }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: 10,
+                    height: 52,
+                    background: "rgba(212, 175, 55, 0.08)",
+                    color: "#D4AF37",
+                    borderRadius: "var(--radius-sm)",
+                    fontWeight: 600,
+                    fontSize: 14,
+                    textDecoration: "none",
+                    fontFamily: "var(--font-body)",
+                    border: "1px solid rgba(212, 175, 55, 0.3)",
+                    boxShadow: "0 0 15px rgba(212, 175, 55, 0.15)",
+                    transition: "all 0.2s",
+                  }}
+                >
+                  Continue to Demo ✦
+                </Link>
+
                 <p style={{ textAlign: "center", fontSize: 13, color: "var(--color-text-secondary)", marginTop: 16 }}>
                   Already registered?{" "}
                   <Link href="/login" style={{ color: "var(--color-accent)", fontWeight: 700, textDecoration: "none" }}>

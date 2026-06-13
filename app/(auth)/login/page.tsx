@@ -94,12 +94,12 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: "12px 16px", background: "rgba(229,9,20,0.1)", border: "1px solid rgba(229,9,20,0.3)", borderRadius: "var(--radius-md)", fontSize: 13, color: "#FF6B6B" }}>
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ padding: "12px 16px", background: "var(--color-primary-muted)", border: "1px solid rgba(138, 18, 24, 0.3)", borderRadius: "var(--radius-md)", fontSize: 13, color: "#FF6B6B" }}>
             {error}
           </motion.div>
         )}
 
-        <button type="submit" disabled={loading} style={{ marginTop: 8, height: 56, background: loading ? "rgba(229,9,20,0.5)" : "var(--color-primary)", color: "white", border: "none", borderRadius: "var(--radius-full)", fontWeight: 700, fontSize: 16, fontFamily: "var(--font-body)", cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: loading ? "none" : "0 0 24px rgba(229,9,20,0.3)" }}>
+        <button type="submit" disabled={loading} style={{ marginTop: 8, height: 56, background: loading ? "var(--color-primary-muted)" : "var(--color-primary)", color: "white", border: "none", borderRadius: "var(--radius-full)", fontWeight: 700, fontSize: 16, fontFamily: "var(--font-body)", cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, boxShadow: loading ? "none" : "var(--shadow-glow-red)" }}>
           {loading ? <><Loader2 size={20} style={{ animation: "spin 1s linear infinite" }} /> Signing in…</> : "Sign In"}
         </button>
 
@@ -108,22 +108,32 @@ export default function LoginPage() {
           <Link href="/signup" style={{ color: "var(--color-primary)", fontWeight: 600, textDecoration: "none" }}>Create account</Link>
         </p>
 
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }}
-          style={{ marginTop: 20, padding: "16px", background: "var(--glass-bg)", border: "1px solid var(--glass-border)", borderRadius: "var(--radius-lg)", backdropFilter: "blur(10px)" }}>
-          <p style={{ margin: 0, fontSize: 12, color: "var(--color-text-muted)", textAlign: "center" }}>
-            🎬 <strong style={{ color: "var(--color-text-secondary)" }}>Demo:</strong> Skip auth and{" "}
-            <button
-              type="button"
-              onClick={() => {
-                document.cookie = "dhamaka_demo_mode=true; path=/";
-                router.push("/home");
-              }}
-              style={{ background: "none", border: "none", color: "var(--color-primary)", fontWeight: 600, cursor: "pointer", padding: 0, textDecoration: "underline", fontSize: 12 }}
-            >
-              explore the app →
-            </button>
-          </p>
-        </motion.div>
+        <Link
+          href="/home"
+          onClick={() => {
+            document.cookie = "dhamaka_demo_mode=true; path=/";
+          }}
+          style={{
+            marginTop: 16,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 10,
+            height: 52,
+            background: "rgba(212, 175, 55, 0.08)",
+            color: "#D4AF37",
+            borderRadius: "var(--radius-sm)",
+            fontWeight: 600,
+            fontSize: 14,
+            textDecoration: "none",
+            fontFamily: "var(--font-body)",
+            border: "1px solid rgba(212, 175, 55, 0.3)",
+            boxShadow: "0 0 15px rgba(212, 175, 55, 0.15)",
+            transition: "all 0.2s",
+          }}
+        >
+          Continue to Demo ✦
+        </Link>
       </motion.form>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>
