@@ -255,15 +255,15 @@ export default function HomePage() {
               {/* Card 3: Editorial Pro Membership Widget */}
               <div style={{
                 background: "linear-gradient(135deg, #161212, #2D1A1A)",
-                border: "1px solid #D4AF37",
+                border: "1px solid var(--color-border)",
                 borderRadius: "var(--radius-sm)",
                 padding: 20,
                 color: "white",
                 position: "relative",
-                boxShadow: "0 4px 25px rgba(212, 175, 55, 0.15)",
+                boxShadow: "0 4px 25px rgba(138, 18, 24, 0.15)",
                 overflow: "hidden"
               }}>
-                <span style={{ fontSize: 8, fontWeight: 800, color: "#D4AF37", letterSpacing: "0.1em", textTransform: "uppercase" }}>VIP ACCESS</span>
+                <span style={{ fontSize: 8, fontWeight: 800, color: "var(--color-primary)", letterSpacing: "0.1em", textTransform: "uppercase" }}>VIP ACCESS</span>
                 <h3 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 500, margin: "4px 0 8px", color: "white" }}>Dhamaka Pro Guild</h3>
                 <p style={{ fontSize: 11, color: "rgba(255,255,255,0.75)", lineHeight: 1.5, margin: "0 0 16px" }}>
                   Get featured at the top of casting queues, receive direct invitations from premium directors, and access unlimited premium calls.
@@ -274,7 +274,7 @@ export default function HomePage() {
                     display: "inline-flex",
                     alignItems: "center",
                     padding: "8px 16px",
-                    background: "#D4AF37",
+                    background: "var(--color-primary)",
                     color: "white",
                     borderRadius: "var(--radius-sm)",
                     fontSize: 11,

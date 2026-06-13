@@ -252,13 +252,13 @@ export default function CheckoutModal({
             >
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                  <Lock size={14} color="#D4AF37" />
+                  <Lock size={14} color="var(--color-primary)" />
                   <span style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--color-text)" }}>
                     SECURE CHECKOUT
                   </span>
                 </div>
                 <span style={{ fontSize: 10, color: "var(--color-text-muted)" }}>
-                  Powered by <strong style={{ color: "#D4AF37" }}>Razorpay</strong>
+                  Powered by <strong style={{ color: "var(--color-text-secondary)" }}>Razorpay</strong>
                 </span>
               </div>
               
@@ -301,7 +301,7 @@ export default function CheckoutModal({
                     <div style={{ height: 1, background: "var(--color-border)", margin: "4px 0" }} />
                     <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 700, color: "#FFFFFF" }}>
                       <span>Amount Payable</span>
-                      <span style={{ color: "#D4AF37" }}>{formatCurrency(total)}</span>
+                      <span style={{ color: "var(--color-primary)" }}>{formatCurrency(total)}</span>
                     </div>
                   </div>
                 </div>
@@ -380,7 +380,7 @@ export default function CheckoutModal({
                               position: "absolute",
                               inset: 0,
                               background: "linear-gradient(135deg, #1A1414 0%, #301A1C 50%, #0F0A0A 100%)",
-                              border: "1px solid rgba(212, 175, 55, 0.3)",
+                              border: "1px solid var(--color-border)",
                               boxShadow: "0 10px 25px rgba(0,0,0,0.6)",
                               borderRadius: 12,
                               padding: 20,
@@ -393,8 +393,8 @@ export default function CheckoutModal({
                           >
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                               {/* Card Type Chip */}
-                              <div style={{ width: 34, height: 24, borderRadius: 4, background: "rgba(212, 175, 55, 0.4)", display: "flex", border: "1px solid #D4AF37" }} />
-                              <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", color: "#D4AF37", fontFamily: "var(--font-display)" }}>
+                              <div style={{ width: 34, height: 24, borderRadius: 4, background: "rgba(138, 18, 24, 0.4)", display: "flex", border: "1px solid var(--color-border)" }} />
+                              <span style={{ fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", color: "var(--color-primary)", fontFamily: "var(--font-display)" }}>
                                 DHAMAKA ELITE
                               </span>
                             </div>
@@ -426,7 +426,7 @@ export default function CheckoutModal({
                               position: "absolute",
                               inset: 0,
                               background: "linear-gradient(135deg, #0F0A0A 0%, #1E0F11 50%, #1A1414 100%)",
-                              border: "1px solid rgba(212, 175, 55, 0.3)",
+                              border: "1px solid var(--color-border)",
                               boxShadow: "0 10px 25px rgba(0,0,0,0.6)",
                               borderRadius: 12,
                               backfaceVisibility: "hidden",
@@ -585,8 +585,8 @@ export default function CheckoutModal({
                             padding: 12,
                             background: "#FFFFFF",
                             borderRadius: 12,
-                            border: "3px solid #D4AF37",
-                            boxShadow: "0 0 20px rgba(212, 175, 55, 0.3)",
+                            border: "3px solid var(--color-primary)",
+                            boxShadow: "0 0 20px rgba(138, 18, 24, 0.3)",
                             position: "relative",
                             cursor: "pointer",
                             width: 160,
@@ -641,7 +641,7 @@ export default function CheckoutModal({
                           <div style={{ fontSize: 11, color: "var(--color-text-muted)", marginTop: 2 }}>
                             Google Pay, PhonePe, Paytm, or BHIM
                           </div>
-                          <div style={{ fontSize: 11, color: "#D4AF37", fontWeight: 700, marginTop: 4 }}>
+                          <div style={{ fontSize: 11, color: "var(--color-text-secondary)", fontWeight: 700, marginTop: 4 }}>
                             QR Expires in: {formatTimer(qrTimer)}
                           </div>
                         </div>
@@ -724,11 +724,11 @@ export default function CheckoutModal({
                       position: "absolute",
                       inset: 8,
                       border: "2px solid transparent",
-                      borderBottomColor: "#D4AF37",
+                      borderBottomColor: "var(--color-primary)",
                       borderRadius: "50%",
                     }}
                   />
-                  <ShieldCheck size={26} color="#D4AF37" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }} />
+                  <ShieldCheck size={26} color="var(--color-primary)" style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%, -50%)" }} />
                 </div>
 
                 <h3 style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 700, color: "var(--color-text)", margin: "0 0 8px" }}>
@@ -839,7 +839,7 @@ export default function CheckoutModal({
                 color: "var(--color-text-muted)",
               }}
             >
-              <ShieldCheck size={12} color="#D4AF37" /> Secure 256-bit SSL encrypted connection
+              <ShieldCheck size={12} color="var(--color-primary)" /> Secure 256-bit SSL encrypted connection
             </div>
           </motion.div>
         </div>

@@ -108,10 +108,10 @@ export default function LoginPage() {
           <Link href="/signup" style={{ color: "var(--color-primary)", fontWeight: 600, textDecoration: "none" }}>Create account</Link>
         </p>
 
-        <Link
-          href="/home"
+        <button
           onClick={() => {
             document.cookie = "dhamaka_demo_mode=true; path=/";
+            window.location.href = "/home";
           }}
           style={{
             marginTop: 16,
@@ -120,20 +120,19 @@ export default function LoginPage() {
             justifyContent: "center",
             gap: 10,
             height: 52,
-            background: "rgba(212, 175, 55, 0.08)",
-            color: "#D4AF37",
+            background: "var(--color-surface)",
+            color: "var(--color-text)",
             borderRadius: "var(--radius-sm)",
             fontWeight: 600,
             fontSize: 14,
-            textDecoration: "none",
             fontFamily: "var(--font-body)",
-            border: "1px solid rgba(212, 175, 55, 0.3)",
-            boxShadow: "0 0 15px rgba(212, 175, 55, 0.15)",
+            border: "1px solid var(--color-border)",
+            cursor: "pointer",
             transition: "all 0.2s",
           }}
         >
           Continue to Demo ✦
-        </Link>
+        </button>
       </motion.form>
       <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
     </div>

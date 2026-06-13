@@ -99,14 +99,14 @@ export default function AuditionCard({ audition, size = "md" }: AuditionCardProp
                 padding: "3px 8px",
                 background: audition.submission_fee === 0
                   ? "rgba(31, 81, 53, 0.25)" /* Deep Forest success */
-                  : "rgba(212, 175, 55, 0.15)",
+                  : "var(--color-primary-muted)",
                 backdropFilter: "blur(8px)",
                 borderRadius: "var(--radius-sm)",
                 fontSize: 9,
                 fontWeight: 700,
-                color: audition.submission_fee === 0 ? "#82c3a6" : "#D4AF37",
+                color: audition.submission_fee === 0 ? "#82c3a6" : "var(--color-primary)",
                 letterSpacing: "0.02em",
-                border: `1px solid ${audition.submission_fee === 0 ? "rgba(31, 81, 53, 0.35)" : "rgba(212, 175, 55, 0.35)"}`,
+                border: `1px solid ${audition.submission_fee === 0 ? "rgba(31, 81, 53, 0.35)" : "rgba(138, 18, 24, 0.35)"}`,
               }}
             >
               {formatCurrency(audition.submission_fee)}

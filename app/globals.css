@@ -14,7 +14,7 @@
   --color-primary-muted: rgba(138, 18, 24, 0.1);
   --color-accent: #8A1218; /* Velvet Brand Accent */
   --color-accent-muted: rgba(138, 18, 24, 0.1);
-  --color-gold-light: #FFD700; /* Dramatic Gold Accent */
+  --color-gold-light: #FFFFFF; /* Silk White Accent */
 
   /* Backgrounds */
   --color-bg: #090707; /* Velvet Theatrical Black */
@@ -43,7 +43,7 @@
   --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.7);
   --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.85);
   --shadow-glow-red: 0 0 24px rgba(138, 18, 24, 0.35);
-  --shadow-glow-gold: 0 0 30px rgba(212, 175, 55, 0.25);
+  --shadow-glow-gold: 0 0 30px rgba(138, 18, 24, 0.25);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -160,7 +160,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .gradient-text-gold {
-  background: linear-gradient(135deg, #FFF6E0 0%, #D4AF37 50%, #B09252 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #C9C4C0 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

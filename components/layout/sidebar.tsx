@@ -74,7 +74,7 @@ export default function Sidebar() {
               style={{
                 fontSize: 8,
                 fontWeight: 700,
-                color: "#D4AF37",
+                color: "var(--color-primary)",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 marginTop: 2,
