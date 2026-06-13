@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ChevronLeft, Video, ImageIcon, FileText, Check, ArrowRight, Sparkles } from "lucide-react";
 import { MOCK_AUDITIONS } from "@/lib/mock-data";
 import { formatCurrency } from "@/lib/utils";
+import CheckoutModal from "@/components/payment/checkout-modal";
 
 const STEPS = [
   { id: 1, label: "REEL", description: "Upload video reel" },
@@ -20,6 +21,7 @@ export default function ApplyPage({ params }: { params: Promise<{ auditionId: st
   const audition = MOCK_AUDITIONS.find((a) => a.id === auditionId) || MOCK_AUDITIONS[0];
   const [step, setStep] = useState(1);
   const [coverNote, setCoverNote] = useState("");
+  const [showCheckout, setShowCheckout] = useState(false);
   
   // File upload state tracking
   const [reelName, setReelName] = useState("");
@@ -97,10 +99,19 @@ export default function ApplyPage({ params }: { params: Promise<{ auditionId: st
   };
 
   const handleSubmit = async () => {
-    setIsSubmitting(true);
-    await new Promise((r) => setTimeout(r, 1500));
+    if (audition.submission_fee > 0) {
+      setShowCheckout(true);
+    } else {
+      setIsSubmitting(true);
+      await new Promise((r) => setTimeout(r, 1200));
+      setStep(5);
+      setIsSubmitting(false);
+    }
+  };
+
+  const handlePaymentSuccess = () => {
+    setShowCheckout(false);
     setStep(5);
-    setIsSubmitting(false);
   };
 
   return (
@@ -403,6 +414,15 @@ export default function ApplyPage({ params }: { params: Promise<{ auditionId: st
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CheckoutModal
+        isOpen={showCheckout}
+        onClose={() => setShowCheckout(false)}
+        onSuccess={handlePaymentSuccess}
+        amount={audition.submission_fee}
+        title={`Casting Audition Fee — ${audition.title}`}
+        description={`Application submission slot for ${audition.production_house}`}
+      />
     </div>
   );
 }

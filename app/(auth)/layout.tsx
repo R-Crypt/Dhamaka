@@ -27,7 +27,7 @@ export default function AuthLayout({
           inset: 0,
           zIndex: 0,
           background:
-            "radial-gradient(ellipse 100% 60% at 50% 0%, rgba(229, 9, 20, 0.08) 0%, transparent 60%), " +
+            "radial-gradient(ellipse 100% 60% at 50% 0%, rgba(138, 18, 24, 0.08) 0%, transparent 60%), " +
             "radial-gradient(ellipse 60% 40% at 100% 100%, rgba(255, 215, 0, 0.04) 0%, transparent 50%)",
         }}
       />

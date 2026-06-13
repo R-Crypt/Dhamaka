@@ -73,7 +73,7 @@ export default function WelcomePage() {
         
         {/* Floating Brand Badge on left cover (Desktop only) */}
         <div className="hidden md:flex absolute top-8 left-8 items-center gap-2 z-10">
-          <div style={{ width: 28, height: 28, borderRadius: 6, background: "linear-gradient(135deg, #120202, #E50914)", boxShadow: "0 0 10px rgba(229, 9, 20, 0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 900, color: "white", fontFamily: "var(--font-display)" }}>D</div>
+          <div style={{ width: 28, height: 28, borderRadius: 6, background: "linear-gradient(135deg, #120202, var(--color-primary))", boxShadow: "0 0 10px rgba(138, 18, 24, 0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 900, color: "white", fontFamily: "var(--font-display)" }}>D</div>
           <span style={{ fontSize: 16, fontWeight: 700, color: "white", letterSpacing: "-0.02em", fontFamily: "var(--font-display)" }}>DHAMAKA</span>
         </div>
       </div>
@@ -82,7 +82,7 @@ export default function WelcomePage() {
       <div className="w-full md:w-1/2 lg:w-2/5 flex flex-col justify-between p-6 md:p-10 lg:p-12 bg-[var(--color-bg)] relative z-10 md:h-screen md:overflow-y-auto">
         {/* Top Header Logo (Mobile Only) */}
         <div className="md:hidden flex items-center gap-2 mb-6">
-          <div style={{ width: 24, height: 24, borderRadius: 6, background: "linear-gradient(135deg, #120202, #E50914)", boxShadow: "0 0 8px rgba(229, 9, 20, 0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 900, color: "white", fontFamily: "var(--font-display)" }}>D</div>
+          <div style={{ width: 24, height: 24, borderRadius: 6, background: "linear-gradient(135deg, #120202, var(--color-primary))", boxShadow: "0 0 8px rgba(138, 18, 24, 0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 900, color: "white", fontFamily: "var(--font-display)" }}>D</div>
           <span style={{ fontSize: 14, fontWeight: 700, color: "var(--color-text)", letterSpacing: "-0.02em" }}>DHAMAKA</span>
         </div>
 

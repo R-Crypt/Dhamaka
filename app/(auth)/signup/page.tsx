@@ -170,7 +170,7 @@ export default function SignupPage() {
                   height: 3,
                   borderRadius: 2,
                   background: form.password.length >= level * 3
-                    ? (form.password.length >= 10 ? "#4ade80" : (form.password.length >= 7 ? "#fbbf24" : "#E50914"))
+                    ? (form.password.length >= 10 ? "#4ade80" : (form.password.length >= 7 ? "#fbbf24" : "var(--color-primary)"))
                     : "var(--color-surface-3)",
                   transition: "background 0.3s ease",
                 }}
@@ -184,7 +184,7 @@ export default function SignupPage() {
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            style={{ padding: "12px 16px", background: "rgba(229,9,20,0.1)", border: "1px solid rgba(229,9,20,0.3)", borderRadius: "var(--radius-md)", fontSize: 13, color: "#FF6B6B" }}
+            style={{ padding: "12px 16px", background: "var(--color-primary-muted)", border: "1px solid rgba(138, 18, 24, 0.3)", borderRadius: "var(--radius-md)", fontSize: 13, color: "#FF6B6B" }}
           >
             {error}
           </motion.div>

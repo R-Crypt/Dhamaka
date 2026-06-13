@@ -1,10 +1,17 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Star, ShieldAlert, Award } from "lucide-react";
 import { MEMBERSHIP_TIERS } from "@/lib/constants";
+import CheckoutModal from "@/components/payment/checkout-modal";
+import { useAuthStore } from "@/store/auth-store";
 
 export default function MembershipPage() {
+  const [selectedTier, setSelectedTier] = useState<any>(null);
+  const [showCheckout, setShowCheckout] = useState(false);
+  const { user, setUser } = useAuthStore();
+
   return (
     <div style={{ padding: "20px", minHeight: "100dvh", background: "var(--color-bg)", paddingBottom: 60 }}>
       {/* Header */}
@@ -100,19 +107,32 @@ export default function MembershipPage() {
                 ))}
               </div>
 
-              <button style={{
-                width: "100%",
-                height: 46,
-                background: isGold || isPlatinum ? "var(--color-primary)" : "transparent",
-                color: isGold || isPlatinum ? "#FFFFFF" : "var(--color-text)",
-                border: isGold || isPlatinum ? "none" : "1px solid var(--color-border)",
-                borderRadius: "var(--radius-sm)",
-                fontWeight: 600,
-                fontSize: 14,
-                cursor: "pointer",
-                transition: "all 0.2s"
-              }}>
-                Subscribe to {tier.name}
+              <button 
+                onClick={() => {
+                  setSelectedTier(tier);
+                  setShowCheckout(true);
+                }}
+                disabled={user?.membership_tier === tier.id}
+                style={{
+                  width: "100%",
+                  height: 46,
+                  background: user?.membership_tier === tier.id 
+                    ? "rgba(255,255,255,0.05)" 
+                    : isGold || isPlatinum ? "var(--color-primary)" : "transparent",
+                  color: user?.membership_tier === tier.id 
+                    ? "var(--color-text-muted)" 
+                    : isGold || isPlatinum ? "#FFFFFF" : "var(--color-text)",
+                  border: user?.membership_tier === tier.id 
+                    ? "1px solid var(--color-border)"
+                    : isGold || isPlatinum ? "none" : "1px solid var(--color-border)",
+                  borderRadius: "var(--radius-sm)",
+                  fontWeight: 600,
+                  fontSize: 14,
+                  cursor: user?.membership_tier === tier.id ? "default" : "pointer",
+                  transition: "all 0.2s"
+                }}
+              >
+                {user?.membership_tier === tier.id ? "Current Plan Active" : `Subscribe to ${tier.name}`}
               </button>
             </motion.div>
           );
@@ -120,11 +140,30 @@ export default function MembershipPage() {
       </div>
 
       {/* Trust signals */}
-      <div style={{ textAlign: "center", padding: "16px", background: "var(--color-surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-border)" }}>
+      <div style={{ textAlign: "center", padding: "16px", background: "var(--color-surface)", borderRadius: "var(--radius-md)", border: "1px solid var(--color-border)", marginTop: 16 }}>
         <p style={{ fontSize: 11, color: "var(--color-text-secondary)", margin: 0, lineHeight: 1.5 }}>
           🔒 Payments secured by Razorpay. Cancel anytime.
         </p>
       </div>
+
+      {selectedTier && (
+        <CheckoutModal
+          isOpen={showCheckout}
+          onClose={() => setShowCheckout(false)}
+          onSuccess={() => {
+            if (user) {
+              setUser({
+                ...user,
+                membership_tier: selectedTier.id as any
+              });
+            }
+            setShowCheckout(false);
+          }}
+          amount={selectedTier.price}
+          title={`${selectedTier.name} Access Subscription`}
+          description={`Unlock priority auditions and casting agency placement.`}
+        />
+      )}
     </div>
   );
 }

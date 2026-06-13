@@ -27,7 +27,7 @@ export default function BottomNav() {
         left: 0,
         right: 0,
         zIndex: "var(--z-sticky)" as never,
-        background: "rgba(248, 246, 242, 0.85)",
+        background: "rgba(9, 7, 7, 0.85)",
         backdropFilter: "blur(24px)",
         WebkitBackdropFilter: "blur(24px)",
         borderTop: "1px solid var(--color-border)",
@@ -98,7 +98,7 @@ export default function BottomNav() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    boxShadow: "var(--shadow-sm)",
+                    boxShadow: "var(--shadow-glow-red)",
                     marginTop: -4,
                   } : undefined}
                 >
